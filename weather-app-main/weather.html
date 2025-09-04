@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weather API Test</title>
+</head>
+<body>
+  <h1>Weather API Test</h1>
+  <div id="weather"></div>
+
+  <script>
+    const apiKey = "38fdc76086b2e2a163039577a2c916b2"; // replace with your actual key
+    const city = "London";
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+    fetch(url)
+        .then(res => res.json())
+        .then(data => {
+            console.log(data); // 👈 full API response
+            document.getElementById("weather").innerText = JSON.stringify(data, null, 2);
+        })
+        .catch(err => console.error("Error:", err));
+
+  </script>
+</body>
+</html>
